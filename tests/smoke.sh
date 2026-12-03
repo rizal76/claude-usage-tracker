@@ -38,4 +38,14 @@ check "over: 5h verdict" "OVER target by 10% - slow down" "$over"
 empty=$(jq -c . "$fixtures/no-rate-limits.json" | "$script")
 check "no data: message" "no plan-limit data yet" "$empty"
 
+# Installer: a re-run must keep the original settings as the backup.
+cfg=$(mktemp -d)
+echo '{"theme":"dark"}' > "$cfg/settings.json"
+CLAUDE_CONFIG_DIR="$cfg" bash "$root/scripts/install.sh" >/dev/null
+CLAUDE_CONFIG_DIR="$cfg" bash "$root/scripts/install.sh" >/dev/null
+check "install: statusLine set" "usage-statusline.sh" "$(jq -r .statusLine.command "$cfg/settings.json")"
+check "install: keeps theme" "dark" "$(jq -r .theme "$cfg/settings.json")"
+check "install: backup is original" "null" "$(jq -r .statusLine "$cfg/settings.json.bak-usage-tracker")"
+rm -rf "$cfg"
+
 exit "$status"

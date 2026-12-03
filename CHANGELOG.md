@@ -15,6 +15,7 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
+- `install.sh` no longer overwrites its settings backup on a second run, which lost the original `settings.json`.
 - Lint-clean no-data guard in `usage-statusline.sh` (no behavior change).
 
 ## [0.1.0] - 2026-12-03
