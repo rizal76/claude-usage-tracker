@@ -27,6 +27,17 @@ Weekly Usage 16% | Target 27% (1d22h of 7d passed) | 11% under target - OK | Res
 Or without the plugin system: `git clone` this repo, run `bash scripts/install.sh`, restart Claude Code.
 The installer copies the script to `~/.claude/usage-statusline.sh` and sets `statusLine` in `settings.json` (backup kept).
 
+## Uninstall
+
+Restore the backup the installer kept and remove the script:
+
+```bash
+mv ~/.claude/settings.json.bak-usage-tracker ~/.claude/settings.json
+rm -f ~/.claude/usage-statusline.sh
+```
+
+If you use a custom `CLAUDE_CONFIG_DIR`, replace `~/.claude` with it. If you installed through the plugin system, also run `/plugin uninstall claude-usage-tracker@claude-usage-tracker`.
+
 ## Tested
 
 - Script run against real Claude Code status line JSON (2.1.329, macOS).
@@ -44,3 +55,7 @@ The installer copies the script to `~/.claude/usage-statusline.sh` and sets `sta
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md). Releases follow [SemVer](https://semver.org).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs `shellcheck` and `bash tests/smoke.sh`.
