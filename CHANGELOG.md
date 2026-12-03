@@ -6,6 +6,17 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- CI workflow running `shellcheck` and fixture-based smoke tests on pushes to `main` and on pull requests.
+- `tests/smoke.sh` and fixtures for under-target, over-target, and no-rate-limit output.
+- `CONTRIBUTING.md` and GitHub issue templates.
+- Uninstall instructions in the README.
+
+### Fixed
+
+- Lint-clean no-data guard in `usage-statusline.sh` (no behavior change).
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

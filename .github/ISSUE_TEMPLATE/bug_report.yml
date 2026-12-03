@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the status line is wrong or crashes.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact anything sensitive before pasting output.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The status line output you got, and what you expected instead.
+      placeholder: |
+        Got: ...
+        Expected: ...
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code version
+      placeholder: "2.1.329"
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Login type
+      options:
+        - Claude.ai subscription (Pro/Max)
+        - API key
+        - Custom base URL / proxy
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and shell
+      placeholder: "macOS 15.2, zsh"
+    validations:
+      required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Debug JSON (optional)
+      description: Run with `USAGE_STATUSLINE_DEBUG=/tmp/usage.log`, trigger a status line update, then paste the logged JSON with secrets removed.
+      render: json
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I ran `shellcheck scripts/*.sh tests/*.sh` and `bash tests/smoke.sh`.
+          required: false

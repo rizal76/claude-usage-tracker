@@ -1,0 +1,6 @@
+{
+  "rate_limits": {
+    "five_hour": { "used_percentage": 29, "resets_at": "PLACEHOLDER" },
+    "seven_day": { "used_percentage": 16, "resets_at": "PLACEHOLDER" }
+  }
+}

@@ -17,7 +17,7 @@ part() { # label key window_seconds window_label
   used=$(jq -r ".rate_limits.$2.used_percentage // empty" <<<"$input")
   # resets_at: epoch seconds, or ISO-8601 as a fallback
   reset=$(jq -r "(.rate_limits.$2.resets_at // empty) | if type==\"string\" then fromdateiso8601 else . end" <<<"$input" 2>/dev/null)
-  [ -z "$used" ] || [ -z "$reset" ] && return
+  if [ -z "$used" ] || [ -z "$reset" ]; then return; fi
   day=$(fmt "$reset" %Y%m%d)
   if [ "$day" = "$today" ]; then when="today"; elif [ "$day" = "$tomorrow" ]; then when="tomorrow"; else when=$(fmt "$reset" "%a %d %b"); fi
   when="$when $(fmt "$reset" %H:%M)"
