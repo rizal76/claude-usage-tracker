@@ -3,5 +3,8 @@
   "description": "Status line that shows your Claude plan usage (5h and weekly) against an even-spread target, so you can see if you are under or over budget.",
   "version": "0.1.0",
   "author": { "name": "rizal76", "url": "https://github.com/rizal76" },
-  "license": "MIT"
+  "homepage": "https://github.com/rizal76/claude-usage-tracker",
+  "repository": "https://github.com/rizal76/claude-usage-tracker",
+  "license": "MIT",
+  "keywords": ["claude-code", "status-line", "usage", "rate-limits", "plugin"]
 }

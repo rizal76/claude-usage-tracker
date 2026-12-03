@@ -1,5 +1,8 @@
 # claude-usage-tracker
 
+[![release](https://img.shields.io/github/v/release/rizal76/claude-usage-tracker?include_prereleases&sort=semver)](https://github.com/rizal76/claude-usage-tracker/releases)
+[![license](https://img.shields.io/github/license/rizal76/claude-usage-tracker)](LICENSE)
+
 A Claude Code status line that shows your plan usage against an even-spread target:
 
 ```
@@ -37,3 +40,7 @@ The installer copies the script to `~/.claude/usage-statusline.sh` and sets `sta
 - A custom `ANTHROPIC_BASE_URL` proxy may strip the rate-limit data.
 - The target is a linear pace, not an official cap; Anthropic publishes only the percentage and reset time.
 - Debug: set `USAGE_STATUSLINE_DEBUG=/tmp/usage.log` to log the JSON Claude Code sends.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md). Releases follow [SemVer](https://semver.org).
